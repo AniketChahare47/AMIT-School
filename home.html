@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Fixed</title>
+    <style>
+        /* ================= RESET ================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: #f4f1eb;
+        }
+        /* ================= NAVBAR ================= */
+        
+        .navbar {
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(90deg, #ffffff, #f1f5f9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            /* 🔥 STICKY */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        /* ================= LOGO ================= */
+        
+        .logo img {
+            height: 300px;
+            /* 🔥 FIXED (200px bahut zyada tha) */
+            width: auto;
+            padding: 0px;
+        }
+        /* ================= NAV LINKS ================= */
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: #0a2540;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: #e0ecff;
+            color: #1d4ed8;
+            border-radius: 6px;
+        }
+        /* ================= DROPDOWN ================= */
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            /* 🔥 FIXED */
+            left: 0;
+            background: #ffffff;
+            min-width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            list-style: none;
+            padding: 6px 0;
+            z-index: 999;
+        }
+        /* SHOW DROPDOWN */
+        
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-menu li a {
+            display: block;
+            padding: 12px 16px;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .dropdown-menu li a:hover {
+            background: #0b5ed7;
+            color: #fff;
+        }
+        /* ================= MENU ICON ================= */
+        
+        .menu-icon {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+            color: #0a2540;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* ================= MOBILE ================= */
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                flex-direction: column;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a {
+                padding: 15px;
+                display: block;
+            }
+            /* MOBILE DROPDOWN */
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                background: #f1f5f9;
+            }
+            .dropdown-menu li a {
+                color: #0a2540;
+            }
+        }
+        /* ============ HERO SECTION ============ */
+        
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+        }
+        /* SLIDER */
+        
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+        }
+        
+        .hero-slider .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1.2s ease-in-out, transform 6s ease;
+        }
+        
+        .hero-slider .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* DARK OVERLAY (text readability) */
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+        /* CONTENT */
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            padding-top: 250px;
+        }
+        
+        .hero-content h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #eaeaea;
+        }
+        /* BUTTON */
+        
+        .hero-btn {
+            padding: 14px 34px;
+            background: #ffffff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .hero-btn:hover {
+            background: #0b5ed7;
+            color: #fff;
+        }
+        /* ============ RESPONSIVE ============ */
+        
+        @media (max-width: 992px) {
+            .hero {
+                height: 70vh;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 55vh;
+            }
+            .hero-content h1 {
+                font-size: 22px;
+            }
+            .hero-content p {
+                font-size: 14px;
+            }
+        }
+        /* HERO SECTION END */
+        
+        .lp-hero {
+            background: #f6f3ee;
+            padding: 80px 20px;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        .lp-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        /* LEFT */
+        
+        .lp-content {
+            width: 55%;
+            margin-top: -170px;
+        }
+        
+        .lp-title {
+            font-size: 42px;
+            color: #d86b5c;
+            margin-bottom: 15px;
+        }
+        
+        .lp-subtitle {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .lp-subtitle span {
+            color: #3a4fa3;
+            font-weight: 600;
+        }
+        
+        .lp-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        /* BUTTONS */
+        
+        .lp-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .lp-btn {
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-size: 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        .lp-orange {
+            background: #e66b2f;
+        }
+        
+        .lp-blue {
+            background: #2f6de1;
+        }
+        /* RIGHT */
+        
+        .lp-visual {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .lp-blob {
+            background: #efd9b4;
+            border-radius: 60% 40% 55% 45%;
+            padding: 40px;
+        }
+        
+        .lp-blob img {
+            width: 320px;
+            display: block;
+        }
+        /* 📱 Responsive */
+        
+        @media (max-width: 900px) {
+            .lp-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .lp-content,
+            .lp-visual {
+                width: 100%;
+            }
+            .lp-actions {
+                justify-content: center;
+            }
+            .lp-blob img {
+                width: 260px;
+            }
+        }
+        
+        .ethics-section {
+            background: #f7f5f2;
+            padding: 80px 20px;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        .ethics-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        /* LEFT */
+        
+        .ethics-content {
+            width: 55%;
+            margin-top: -100px;
+        }
+        
+        .ethics-content h2 {
+            font-size: 40px;
+            color: #c75c4b;
+            margin-bottom: 20px;
+        }
+        
+        .ethics-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        /* POINTS */
+        
+        .ethics-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 25px;
+            margin-bottom: 30px;
+        }
+        
+        .point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .point span {
+            background: #e66b2f;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        /* BUTTON */
+        
+        .ethics-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #e66b2f;
+            color: #fff;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        /* RIGHT */
+        
+        .ethics-image {
+            width: 45%;
+            text-align: center;
+        }
+        
+        .ethics-image img {
+            width: 360px;
+            max-width: 100%;
+        }
+        /* =====================
+   📱 MEDIA QUERIES
+   ===================== */
+        /* Tablet */
+        
+        @media (max-width: 992px) {
+            .ethics-content h2 {
+                font-size: 34px;
+            }
+            .ethics-image img {
+                width: 300px;
+            }
+        }
+        /* Mobile */
+        
+        @media (max-width: 768px) {
+            .ethics-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .ethics-content,
+            .ethics-image {
+                width: 100%;
+            }
+            .ethics-points {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .point {
+                justify-content: center;
+            }
+            .ethics-image img {
+                width: 260px;
+                margin-top: 30px;
+            }
+        }
+        /* Small Mobile */
+        
+        @media (max-width: 480px) {
+            .ethics-content h2 {
+                font-size: 28px;
+            }
+            .ethics-text {
+                font-size: 15px;
+            }
+        }
+        /* HERO SECTION 2 */
+        /* ===== WELCOME SECTION ===== */
+        
+        .welcome-section {
+            width: 100%;
+            background: #f6f1ee;
+            padding: 80px 20px;
+        }
+        /* HEADER */
+        
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .welcome-header h4 {
+            font-size: 26px;
+            color: #7b2d2d;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-family: "Georgia", serif;
+        }
+        
+        .welcome-header h1 {
+            font-size: 54px;
+            color: #7b2d2d;
+            font-weight: 600;
+            font-family: "Georgia", serif;
+        }
+        /* CONTENT */
+        
+        .welcome-content {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        /* IMAGE */
+        
+        .welcome-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 25px;
+            object-fit: cover;
+        }
+        /* TEXT */
+        
+        .welcome-text p {
+            font-size: 22px;
+            line-height: 1.7;
+            color: #7b2d2d;
+            font-family: "Georgia", serif;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 992px) {
+            .welcome-header h1 {
+                font-size: 40px;
+            }
+            .welcome-text p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .welcome-header h1 {
+                font-size: 32px;
+            }
+            .welcome-text p {
+                font-size: 16px;
+            }
+        }
+        /* ===== VISION & MISSION SECTION ===== */
+        
+        .vision-mission-section {
+            width: 100%;
+            background: #f6f1ee;
+            padding: 80px 20px;
+        }
+        
+        .vm-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        /* CARD */
+        
+        .vm-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-top: -60px;
+        }
+        /* ICON */
+        
+        .vm-icon {
+            font-size: 40px;
+            color: #7b2d2d;
+            margin-bottom: 20px;
+        }
+        /* HEADING */
+        
+        .vm-card h3 {
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: #7b2d2d;
+            margin-bottom: 20px;
+            font-family: "Georgia", serif;
+        }
+        /* TEXT */
+        
+        .vm-card p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #444;
+            font-family: "Georgia", serif;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 768px) {
+            .vm-container {
+                grid-template-columns: 1fr;
+            }
+            .vm-card {
+                padding: 40px 25px;
+            }
+            .vm-card p {
+                font-size: 16px;
+            }
+        }
+        /* ===== WHY SCHOOL SECTION ===== */
+        
+        .why-us {
+            background: #f6f1ee;
+            padding: 60px 20px 0;
+            text-align: center;
+            margin-top: -70px;
+        }
+        
+        .why-us h2 {
+            font-size: 36px;
+            color: #1c3d6e;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        
+        .why-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .why-column {
+            width: 30%;
+        }
+        
+        .why-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .why-item span {
+            background: #7ac943;
+            color: #fff;
+            font-size: 20px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .why-item h4 {
+            margin: 0;
+            font-size: 18px;
+        }
+        
+        .why-item p {
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .why-image img {
+            width: 280px;
+        }
+        
+        .decor {
+            height: 120px;
+            background: url("grass.png") repeat-x bottom;
+            margin-top: 40px;
+        }
+        /* 📱 Responsive */
+        
+        @media (max-width: 900px) {
+            .why-container {
+                flex-direction: column;
+            }
+            .why-column {
+                width: 100%;
+            }
+            .why-image img {
+                width: 220px;
+            }
+        }
+        /* WHY SCHOOL SECTION END */
+        /* <!--OUR MOTO AND VALUES> */
+        
+        .ovm-section {
+            padding: 80px 20px;
+            background: #f7f5f2;
+            font-family: "Segoe UI", sans-serif;
+            margin-top: -200px;
+        }
+        
+        .ovm-heading {
+            text-align: center;
+            font-size: 40px;
+            color: #c75c4b;
+            margin-bottom: 60px;
+        }
+        
+        .ovm-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        /* CARD */
+        
+        .ovm-card {
+            padding: 20px;
+            border-radius: 18px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        /* 🔥 HOVER – ALL 1 TO 6 */
+        
+        .ovm-card:hover {
+            background: #ffffff;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+        }
+        /* TITLE */
+        
+        .ovm-card h4 {
+            font-size: 20px;
+            margin: 15px 0 10px;
+            color: #222;
+        }
+        /* TEXT */
+        
+        .ovm-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+        /* NUMBER CIRCLE */
+        
+        .ovm-num {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: transform 0.4s ease;
+        }
+        /* NUMBER SCALE ON HOVER */
+        
+        .ovm-card:hover .ovm-num {
+            transform: scale(1.15);
+        }
+        /* COLORS */
+        
+        .red {
+            background: #c75c4b;
+        }
+        
+        .orange {
+            background: #e58b2a;
+        }
+        
+        .green {
+            background: #7cbf9e;
+        }
+        
+        .pink {
+            background: #e88aa5;
+        }
+        
+        .yellow {
+            background: #e1b84c;
+        }
+        
+        .purple {
+            background: #8d7cc4;
+        }
+        /* 📱 RESPONSIVE */
+        
+        @media (max-width: 992px) {
+            .ovm-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .ovm-grid {
+                grid-template-columns: 1fr;
+            }
+            .ovm-heading {
+                font-size: 30px;
+            }
+        }
+        /* ===== TESTIMONIAL SECTION ===== */
+        
+        .student-testimonial-section {
+            width: 100%;
+            background: #f6f1ee;
+            /* 🔥 SAME AS VISION / MISSION */
+            padding: 80px 20px;
+        }
+        /* HEADING */
+        
+        .testimonial-heading {
+            text-align: center;
+            font-size: 30px;
+            letter-spacing: 4px;
+            color: #7b2d2d;
+            margin-bottom: 60px;
+            font-family: "Georgia", serif;
+            font-weight: 500;
+            margin-top: -100px;
+        }
+        /* CONTAINER */
+        
+        .student-testimonial-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+        /* IMAGE */
+        
+        .student-testimonial-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+        /* TEXT */
+        
+        .student-testimonial-text {
+            text-align: center;
+            padding: 20px 40px;
+        }
+        
+        .student-testimonial-text p {
+            font-size: 30px;
+            line-height: 1.7;
+            color: #444;
+            font-family: "Georgia", serif;
+            margin-bottom: 30px;
+        }
+        
+        .student-testimonial-text span {
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 600;
+            color: #000;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 768px) {
+            .student-testimonial-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .student-testimonial-text p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .testimonial-heading {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+            .student-testimonial-text p {
+                font-size: 16px;
+            }
+        }
+        /* ===== TESTIMONIAL SECTION ===== */
+        /* ===== PARENT REVIEW SECTION ===== */
+        
+        .parent-review-section {
+            width: 100%;
+            background: #f6f1ee;
+            padding: 80px 20px;
+        }
+        /* WRAPPER */
+        
+        .parent-review-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        /* TEXT */
+        
+        .parent-review-text {
+            text-align: center;
+            padding: 20px 40px;
+        }
+        
+        .parent-review-text p {
+            font-size: 30px;
+            line-height: 1.7;
+            color: #444;
+            font-family: "Georgia", serif;
+            margin-bottom: 30px;
+        }
+        
+        .parent-review-text span {
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 600;
+            color: #000;
+        }
+        /* IMAGE */
+        
+        .parent-review-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 768px) {
+            .parent-review-wrapper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .parent-review-text p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .parent-review-text p {
+                font-size: 16px;
+            }
+        }
+        /* ===== PARENT REVIEW SECTION END ===== */
+        
+        .care-section {
+            background: #f5f2ea;
+            padding: 80px 20px;
+            text-align: center;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        .small-heading {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .main-heading {
+            font-size: 34px;
+            color: #4a3b6b;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .main-heading span {
+            color: #6c5aa7;
+        }
+        
+        .sub-text {
+            font-size: 24px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+        
+        .highlight-text {
+            font-size: 28px;
+            color: #4a3b6b;
+            margin-bottom: 50px;
+        }
+        
+        .highlight-text span {
+            color: #d4a017;
+        }
+        /* Images */
+        
+        .care-images {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .img-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            width: 260px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+        
+        .img-box:hover {
+            transform: translateY(-8px);
+        }
+        
+        .img-box img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .img-box p {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        /* 📱 Responsive */
+        
+        @media (max-width: 768px) {
+            .main-heading {
+                font-size: 26px;
+            }
+            .highlight-text {
+                font-size: 22px;
+            }
+            .img-box {
+                width: 90%;
+            }
+        }
+        /* Gallery Section */
+        
+        .pg-gallery {
+            padding: 80px 20px;
+            background: #f7f5f2;
+            font-family: "Segoe UI", sans-serif;
+            margin-top: -100px;
+        }
+        
+        .pg-title {
+            text-align: center;
+            font-size: 40px;
+            color: #c75c4b;
+            margin-bottom: 60px;
+        }
+        /* GRID */
+        
+        .pg-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        /* CARD */
+        
+        .pg-item {
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .pg-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        /* 🔥 HOVER EFFECT */
+        
+        .pg-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+        }
+        
+        .pg-item:hover img {
+            transform: scale(1.08);
+        }
+        /* 📱 RESPONSIVE */
+        
+        @media (max-width: 992px) {
+            .pg-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pg-title {
+                font-size: 34px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .pg-grid {
+                grid-template-columns: 1fr;
+            }
+            .pg-title {
+                font-size: 28px;
+            }
+            .pg-item img {
+                height: 200px;
+            }
+        }
+        /* FAQ */
+        
+        .faq-section {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
+            font-family: "Segoe UI", sans-serif;
+            margin-top: -10px;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #c75c4b;
+            margin-bottom: 40px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #efd9b4;
+            margin-bottom: 15px;
+        }
+        
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 18px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .faq-question span {
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .faq-answer p {
+            padding: 0 10px 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        /* ACTIVE STATE */
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-question span {
+            transform: rotate(45deg);
+            /* + to × */
+        }
+        /* Footer */
+        /* ================= FOOTER ================= */
+        
+        .footer {
+            background: #f8f8f8;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding: 50px 20px;
+        }
+        
+        .footer-logo {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-about p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .footer-links h4,
+        .footer-contact h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links ul li a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #d32f2f;
+        }
+        
+        .footer-contact p {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        /* Buttons */
+        
+        .footer-buttons {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+        
+        .footer-buttons button {
+            background: #1e88e5;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .footer-buttons button:hover {
+            background: #0d47a1;
+        }
+        /* Grass Bottom */
+        
+        .footer-bottom {
+            background: #6aa84f;
+            position: relative;
+            padding: 25px 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        .kid {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+        }
+        
+        .kid.left {
+            left: 20px;
+        }
+        
+        .kid.right {
+            right: 20px;
+        }
+        /* Responsive */
+        
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .kid {
+                display: none;
+            }
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="./images/AMIT_logo__1_-removebg-preview (1).png" alt="School Logo">
+        </div>
+
+        <!-- NAV -->
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./About.html">About Us</a></li>
+            <li><a href="./Result.html">Result</a></li>
+
+            <li class="dropdown">
+                <a href="#" id="admissionLink">Admission ▾</a>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li><a href="./AdmissionProcedure.html">Admission Procedure</a></li>
+                    <li><a href="./BusFacility.html">Bus Facility</a></li>
+                </ul>
+            </li>
+
+            <li><a href="./Blog.html">Blog</a></li>
+            <li><a href="./Gallery.html">Gallery</a></li>
+            <li><a href="./Contactus.html">Contact Us</a></li>
+        </ul>
+
+        <!-- HAMBURGER -->
+        <button class="menu-icon" onclick="toggleMenu()">☰</button>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-slider">
+            <img src="./images/faculty.png" class="slide active" alt="School Campus">
+            <img src="./images/unique.png" class="slide" alt="Classroom">
+            <img src="./images/img3.webp" class="slide" alt="Students">
+        </div>
+
+        <div class="hero-content">
+            <h1>AMIT ENGLISH HIGH SCHOOL & CONVENT</h1>
+            <p>Building Knowledge, Character & Future</p>
+            <a href="#" class="hero-btn">Admission Open</a>
+        </div>
+    </section>
+    <!-- HERO SECTION END -->
+
+
+    <!--HERO SECTION 2-->
+    <section class="welcome-section">
+
+        <!-- TOP HEADING -->
+        <div class="welcome-header">
+            <h4>Welcome to</h4>
+            <h1>Amit English High School</h1>
+        </div>
+
+        <!-- CONTENT ROW -->
+        <div class="welcome-content">
+
+            <!-- LEFT IMAGE -->
+            <div class="welcome-image">
+                <img src="./images/img3.webp" alt="Students">
+            </div>
+
+            <!-- RIGHT TEXT -->
+            <div class="welcome-text">
+                <p>
+                    Amit English High School is a place where learning inspires, diversity strengthens, and every student belongs. We nurture young minds with strong values, modern education, and a caring environment to build confident global citizens.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="lp-hero">
+        <div class="lp-wrapper">
+
+            <!-- LEFT -->
+            <div class="lp-content">
+                <h1 class="lp-title">Play, Learn and Grow</h1>
+
+                <h3 class="lp-subtitle">
+                    Join the Leading Preschool Franchise:
+                    <span>Amit English School</span>
+                </h3>
+
+                <p class="lp-text">
+                    Amit English School is proud to announce its remarkable growth and continued commitment to providing quality early childhood education across India. With 1,220+ branches across 22 states, serving more than 10,500 students nationwide.
+                </p>
+
+                <div class="lp-actions">
+                    <a href="#" class="lp-btn lp-orange">Franchise Query</a>
+                    <a href="#" class="lp-btn lp-blue">Admission Query</a>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="lp-visual">
+                <div class="lp-blob">
+                    <img src="./images/main-banner-1.webp" alt="Kids Playing">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="ethics-section">
+        <div class="ethics-wrapper">
+
+            <!-- LEFT CONTENT -->
+            <div class="ethics-content">
+                <h2>Our Work Ethics</h2>
+
+                <p class="ethics-text">
+                    We merge the India National Curriculum's Early Years Foundation Stage with Indian syllabus standards, focusing on practical, enjoyable learning. Our approach integrates cutting-edge technology, fostering a dynamic educational environment that nurtures
+                    creativity, critical thinking, and holistic development, ensuring children thrive in an ever-evolving global landscape.
+                </p>
+
+                <div class="ethics-points">
+                    <div class="point"><span>1</span> Homelike Environment</div>
+                    <div class="point"><span>2</span> Quality Educators</div>
+                    <div class="point"><span>3</span> Safety and Security</div>
+                    <div class="point"><span>4</span> Play to Learn</div>
+                </div>
+
+                <a href="#" class="ethics-btn">More About Us</a>
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="ethics-image">
+                <img src="./images/ethics.webp" alt="Teacher Illustration">
+            </div>
+        </div>
+    </section>
+    <!--HERO SECTION 2 END-->
+    <!--VISON AND MISSION-->
+    <section class="vision-mission-section">
+        <div class="vm-container">
+            <!-- VISION -->
+            <div class="vm-card">
+                <div class="vm-icon">☆</div>
+                <h3>VISION</h3>
+                <p>
+                    Amit English High School’s vision is to empower each individual in a positive and inspiring learning community that cultivates creativity, innovation and confidence.
+                </p>
+            </div>
+
+            <!-- MISSION -->
+            <div class="vm-card">
+                <div class="vm-icon">🎓</div>
+                <h3>MISSION</h3>
+                <p>
+                    We nurture each learner’s potential in a challenging and supportive academic environment, fostering student success, strong values and responsible global citizenship.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--VISON AND MISSION END-->
+
+    <section class="why-us">
+        <h2>Why Us?</h2>
+        <p class="tagline">" Striving for Human Excellence "</p>
+
+        <div class="why-container">
+
+            <!-- LEFT CONTENT -->
+            <div class="why-column">
+                <div class="why-item">
+                    <span>👩‍🏫</span>
+                    <div>
+                        <h4>Expert Faculty</h4>
+                        <p>Dedicated & Competitive Team of Faculty</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>🌿</span>
+                    <div>
+                        <h4>Healthy Atmosphere</h4>
+                        <p>Healthy, Pleasant & Congenial Atmosphere</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>🏫</span>
+                    <div>
+                        <h4>Spacious Classrooms</h4>
+                        <p>With Standard Furniture</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>🧪</span>
+                    <div>
+                        <h4>Well Equipped Labs</h4>
+                        <p>Physics / Chemistry / Biology / Computer Labs</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>🎯</span>
+                    <div>
+                        <h4>Career Guidance</h4>
+                        <p>Guidance & Counselling for Students & Parents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER IMAGE -->
+            <div class="why-image">
+                <img src="./images/whyus.png" alt="students" />
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="why-column">
+                <div class="why-item">
+                    <span>🌳</span>
+                    <div>
+                        <h4>Beautiful Campus</h4>
+                        <p>Lush Green, Pollution Free Campus</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>₹</span>
+                    <div>
+                        <h4>Affordable Fee Structure</h4>
+                        <p>Suits Everyone</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>⭐</span>
+                    <div>
+                        <h4>Talent Hunt Program</h4>
+                        <p>For Students Talent Development</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>😊</span>
+                    <div>
+                        <h4>Happy Curriculum</h4>
+                        <p>Student Friendly Learning System</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <span>🎨</span>
+                    <div>
+                        <h4>Creative Program</h4>
+                        <p>For Students, Teachers & Parents</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- BOTTOM DECOR -->
+        <div class="decor"></div>
+    </section>
+    <section class="ovm-section">
+        <h2 class="ovm-heading">Our Values and Motto</h2>
+
+        <div class="ovm-grid">
+
+            <div class="ovm-card hover-one">
+                <div class="ovm-num red">01</div>
+                <h4>Vision & Mission</h4>
+                <p>
+                    Provide INDIA-concept international curriculum to even the remotest parts of India at an affordable cost. Align global standards with Indian values.
+                </p>
+            </div>
+
+            <div class="ovm-card hover-two">
+                <div class="ovm-num orange">02</div>
+                <h4>Educational Philosophy</h4>
+                <p>
+                    Use various teaching methods (oral, written, digital, activity-based) to generate interest in learning.
+                </p>
+            </div>
+
+            <div class="ovm-card">
+                <div class="ovm-num green">03</div>
+                <h4>Curriculum</h4>
+                <p>
+                    Adapts India National Curriculum Early Years Foundation Stage with Indian syllabus standards.
+                </p>
+            </div>
+
+            <div class="ovm-card">
+                <div class="ovm-num pink">04</div>
+                <h4>Facilities</h4>
+                <p>
+                    Interactive play area, modern teaching aids, Montessori equipment, and non-toxic play materials.
+                </p>
+            </div>
+
+            <div class="ovm-card">
+                <div class="ovm-num yellow">05</div>
+                <h4>Parental Involvement</h4>
+                <p>
+                    Conducts monthly parent-teacher meetings to actively involve parents in their child's early education.
+                </p>
+            </div>
+
+            <div class="ovm-card">
+                <div class="ovm-num purple">06</div>
+                <h4>Safety & Security</h4>
+                <p>
+                    Implements biometric attendance, CCTV surveillance, and follows childcare safety policies.
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <section class="student-testimonial-section">
+
+        <!-- HEADING -->
+        <h2 class="testimonial-heading">
+            WHAT OUR STUDENTS AND PARENTS SAY....
+        </h2>
+
+        <div class="student-testimonial-container">
+
+            <!-- LEFT IMAGE -->
+            <div class="student-testimonial-image">
+                <img src="./images/img3.webp" alt="Student Testimonial">
+            </div>
+
+            <!-- RIGHT TEXT -->
+            <div class="student-testimonial-text">
+                <p>
+                    “At first, English was difficult for me, but the teachers helped me every step of the way.”
+                </p>
+
+                <span>Grade 6 Student</span>
+            </div>
+
+        </div>
+    </section>
+    <section class="parent-review-section">
+
+        <div class="parent-review-wrapper">
+
+            <!-- LEFT : TEXT -->
+            <div class="parent-review-text">
+                <p>
+                    “Joining Amit School was a big change for me, but the teachers and students welcomed me and helped me settle in quickly.”
+                </p>
+
+                <span>Grade 9 Student</span>
+            </div>
+
+            <!-- RIGHT : IMAGE -->
+            <div class="parent-review-image">
+                <img src="./images/unique.png" alt="Student Review">
+            </div>
+
+        </div>
+
+    </section>
+    <section class="care-section">
+        <p class="small-heading">Other things that we care about</p>
+
+        <h2 class="main-heading">
+            We Don’t Take <span>Interviews</span> &nbsp;&nbsp; We Don’t Take <span>Donations</span>
+        </h2>
+
+        <p class="sub-text">
+            Because we believe that your child is our responsibility
+        </p>
+
+        <h3 class="highlight-text">
+            We Groom, <span>We Nurture</span>
+        </h3>
+
+        <div class="care-images">
+            <div class="img-box">
+                <img src="./images/faculty.png" alt="Learning Child">
+                <p>Holistic Growth</p>
+            </div>
+
+            <div class="img-box">
+                <img src="./images/img3.webp" alt="Classroom">
+                <p>Happy Learning</p>
+            </div>
+
+            <div class="img-box">
+                <img src="./images/unique.png" alt="Teacher Student">
+                <p>Personal Attention</p>
+            </div>
+        </div>
+    </section>
+    <!-- GALLERY SECTION -->
+    <section class="pg-gallery">
+        <h2 class="pg-title">Our Gallery</h2>
+
+        <div class="pg-grid">
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/faculty.png" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/faculty.png" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/unique.png" alt="Gallery Image">
+            </div>
+        </div>
+    </section>
+    <!-- GALLERY SECTION END -->
+
+    <!-- OUR AWARD AND ACHIEVEMENTS -->
+    <section class="pg-gallery">
+        <h2 class="pg-title">OUR AWARDS AND ACHIEVEMENTS</h2>
+
+        <div class="pg-grid">
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/faculty.png" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/faculty.png" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/img3.webp" alt="Gallery Image">
+            </div>
+
+            <div class="pg-item">
+                <img src="./images/unique.png" alt="Gallery Image">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <button class="faq-question">
+      What is the fee structure?
+      <span>+</span>
+    </button>
+            <div class="faq-answer">
+                <p>
+                    Our fee structure depends on the class and facilities provided. Please contact the school office for detailed information.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+      What is the admission process?
+      <span>+</span>
+    </button>
+            <div class="faq-answer">
+                <p>
+                    Admission process includes form submission, interaction and document verification.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+      Do you provide transport facility?
+      <span>+</span>
+    </button>
+            <div class="faq-answer">
+                <p>
+                    Yes, we provide safe and reliable transport facilities.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LEFT INFO -->
+            <div class="footer-about">
+                <img src="./images/AMIT_logo__1_-removebg-preview (1).png" class="footer-logo" alt="Logo">
+                <p>
+                    With 1200+ branches across 400+ cities, Bachpan pioneers the preschool segment as India’s leading play school brand.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Franchise</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Management</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- MORE LINKS -->
+            <div class="footer-links">
+                <h4>&nbsp;</h4>
+                <ul>
+                    <li><a href="#">SPROUT</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Print Media</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-contact">
+                <h4>Our Contact Details</h4>
+                <p>📍 9988/B-1, S.K Tower, Delhi</p>
+                <p>📞 011-35106666</p>
+                <p>📞 011-35107777</p>
+                <p>✉ response@bachpanglobal.com</p>
+            </div>
+        </div>
+
+        <!-- LOGIN BUTTONS -->
+        <div class="footer-buttons">
+            <button>Bachpan 360° Login</button>
+            <button>Corporate Login</button>
+            <button>eVault Login</button>
+        </div>
+
+        <!-- GRASS + CARTOONS -->
+        <div class="footer-bottom">
+            <img src="" class="kid left" alt="">
+            <p>Copyright © 2004-2025 S.K. Educations Pvt. Ltd.</p>
+            <img src="" class="kid right" alt="">
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        //  NAVBAR 
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("show");
+        }
+
+        const dropdown = document.querySelector(".dropdown");
+        const link = document.getElementById("admissionLink");
+        const menu = document.getElementById("dropdownMenu");
+
+        /* hover open */
+        dropdown.addEventListener("mouseenter", () => {
+            dropdown.classList.add("active");
+        });
+
+        /* hover leave close */
+        dropdown.addEventListener("mouseleave", () => {
+            dropdown.classList.remove("active");
+        });
+
+        /* click on link should NOT open page */
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            dropdown.classList.toggle("active");
+        });
+        //  NAVBAR END
+
+        // HERO SECTION
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const slides = document.querySelectorAll(".hero-slider .slide");
+            let index = 0;
+
+            setInterval(() => {
+                slides[index].classList.remove("active");
+                index = (index + 1) % slides.length;
+                slides[index].classList.add("active");
+            }, 4000); // change every 4 seconds
+        });
+        // FAQ
+
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            const question = item.querySelector(".faq-question");
+
+            question.addEventListener("click", () => {
+                item.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+
+</html>
